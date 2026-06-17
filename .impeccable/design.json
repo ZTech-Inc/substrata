@@ -1,0 +1,336 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-06-14T00:00:00Z",
+  "title": "Design System: Substrata Sound Works",
+  "extensions": {
+    "colorMeta": {
+      "ground": {
+        "role": "neutral",
+        "displayName": "Espresso Ground",
+        "canonical": "oklch(0.21 0.035 42)",
+        "note": "Page background and dark label on marigold/coral fills. The deepest jacket-cardboard and vinyl black-brown, never neutral black.",
+        "tonalRamp": ["oklch(0.15 0.016 42)", "oklch(0.26 0.025 42)", "oklch(0.38 0.031 42)", "oklch(0.49 0.035 42)", "oklch(0.61 0.035 42)", "oklch(0.72 0.031 42)", "oklch(0.84 0.025 42)", "oklch(0.95 0.016 42)"]
+      },
+      "ground-oxblood": {
+        "role": "neutral",
+        "displayName": "Oxblood Ground",
+        "canonical": "oklch(0.27 0.06 30)",
+        "note": "Warmer deep red-brown for feature panels and the Home hero ground, so dark reads as worn red cardboard.",
+        "tonalRamp": ["oklch(0.15 0.027 30)", "oklch(0.26 0.043 30)", "oklch(0.38 0.054 30)", "oklch(0.49 0.059 30)", "oklch(0.61 0.059 30)", "oklch(0.72 0.054 30)", "oklch(0.84 0.043 30)", "oklch(0.95 0.027 30)"]
+      },
+      "surface-1": {
+        "role": "neutral",
+        "displayName": "Surface One",
+        "canonical": "oklch(0.30 0.045 45)",
+        "note": "Raised cards and jacket frames on the dim ground.",
+        "tonalRamp": ["oklch(0.15 0.02 45)", "oklch(0.26 0.032 45)", "oklch(0.38 0.04 45)", "oklch(0.49 0.044 45)", "oklch(0.61 0.044 45)", "oklch(0.72 0.04 45)", "oklch(0.84 0.032 45)", "oklch(0.95 0.02 45)"]
+      },
+      "surface-2": {
+        "role": "neutral",
+        "displayName": "Surface Two",
+        "canonical": "oklch(0.345 0.045 48)",
+        "note": "Raised-higher elements: modals, popovers, admin rows, the on-chain-fact pill.",
+        "tonalRamp": ["oklch(0.15 0.02 48)", "oklch(0.26 0.032 48)", "oklch(0.38 0.04 48)", "oklch(0.49 0.044 48)", "oklch(0.61 0.044 48)", "oklch(0.72 0.04 48)", "oklch(0.84 0.032 48)", "oklch(0.95 0.02 48)"]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper Stock",
+        "canonical": "oklch(0.92 0.025 78)",
+        "note": "Warm unbleached newsprint/manila, the light counterpart for admin data canvases and printed inserts. Never #FFFFFF.",
+        "tonalRamp": ["oklch(0.15 0.011 78)", "oklch(0.26 0.018 78)", "oklch(0.38 0.022 78)", "oklch(0.49 0.025 78)", "oklch(0.61 0.025 78)", "oklch(0.72 0.022 78)", "oklch(0.84 0.018 78)", "oklch(0.95 0.011 78)"]
+      },
+      "ink-marigold": {
+        "role": "primary",
+        "displayName": "Marigold Ink",
+        "canonical": "oklch(0.78 0.165 78)",
+        "note": "Primary ink and dominant brand warmth. Fills, large display, accents only; forbidden as running text (fails AA at body size). 7.58:1 as a large fill on the espresso ground.",
+        "tonalRamp": ["oklch(0.15 0.074 78)", "oklch(0.26 0.119 78)", "oklch(0.38 0.148 78)", "oklch(0.49 0.163 78)", "oklch(0.61 0.163 78)", "oklch(0.72 0.148 78)", "oklch(0.84 0.119 78)", "oklch(0.95 0.074 78)"]
+      },
+      "ink-marigold-dim": {
+        "role": "primary",
+        "displayName": "Marigold Dim",
+        "canonical": "oklch(0.70 0.09 80)",
+        "note": "Pending/in-progress state (airdrop sending, metadata building, render-check running). Distinct from disabled, which removes the ink.",
+        "tonalRamp": ["oklch(0.15 0.04 80)", "oklch(0.26 0.065 80)", "oklch(0.38 0.081 80)", "oklch(0.49 0.089 80)", "oklch(0.61 0.089 80)", "oklch(0.72 0.081 80)", "oklch(0.84 0.065 80)", "oklch(0.95 0.04 80)"]
+      },
+      "ink-coral": {
+        "role": "secondary",
+        "displayName": "Coral Ink",
+        "canonical": "oklch(0.64 0.19 32)",
+        "note": "Secondary ink (obi-strip red, second overprint color) and the danger semantic by deliberate double duty: flagged verdicts, destructive confirms, validation errors. Fills and large only.",
+        "tonalRamp": ["oklch(0.15 0.085 32)", "oklch(0.26 0.137 32)", "oklch(0.38 0.171 32)", "oklch(0.49 0.188 32)", "oklch(0.61 0.188 32)", "oklch(0.72 0.171 32)", "oklch(0.84 0.137 32)", "oklch(0.95 0.085 32)"]
+      },
+      "ink-overprint": {
+        "role": "secondary",
+        "displayName": "Overprint Orange",
+        "canonical": "oklch(0.55 0.16 45)",
+        "note": "The overlap where marigold prints over coral, the riso signature. Actual multiply/overprint blend with a 1px to 2px misregistration offset at signature moments; also the primary-button hover.",
+        "tonalRamp": ["oklch(0.15 0.072 45)", "oklch(0.26 0.115 45)", "oklch(0.38 0.144 45)", "oklch(0.49 0.158 45)", "oklch(0.61 0.158 45)", "oklch(0.72 0.144 45)", "oklch(0.84 0.115 45)", "oklch(0.95 0.072 45)"]
+      },
+      "teal-verified": {
+        "role": "tertiary",
+        "displayName": "Verified Teal",
+        "canonical": "oklch(0.68 0.085 190)",
+        "note": "Semantic only and the single exception to the no-other-greens rule. Teal anywhere means authenticated/genuine: the genuine verdict mark, metadata and marketplace pass states, the scarce teal overprint pass. Never decorative.",
+        "tonalRamp": ["oklch(0.15 0.038 190)", "oklch(0.26 0.061 190)", "oklch(0.38 0.076 190)", "oklch(0.49 0.084 190)", "oklch(0.61 0.084 190)", "oklch(0.72 0.076 190)", "oklch(0.84 0.061 190)", "oklch(0.95 0.038 190)"]
+      },
+      "text-hi": {
+        "role": "neutral",
+        "displayName": "Text High",
+        "canonical": "oklch(0.94 0.02 80)",
+        "note": "Primary text and every verdict word on the dim ground. 8.6:1 to 13:1, clears AAA (7:1) on all dim surfaces. The verdict word uses this, never the inks.",
+        "tonalRamp": ["oklch(0.15 0.009 80)", "oklch(0.26 0.014 80)", "oklch(0.38 0.018 80)", "oklch(0.49 0.02 80)", "oklch(0.61 0.02 80)", "oklch(0.72 0.018 80)", "oklch(0.84 0.014 80)", "oklch(0.95 0.009 80)"]
+      },
+      "text-mid": {
+        "role": "neutral",
+        "displayName": "Text Mid",
+        "canonical": "oklch(0.78 0.02 75)",
+        "note": "Secondary text and labels on the dim ground. 5.5:1 to 8.3:1, AA throughout.",
+        "tonalRamp": ["oklch(0.15 0.009 75)", "oklch(0.26 0.014 75)", "oklch(0.38 0.018 75)", "oklch(0.49 0.02 75)", "oklch(0.61 0.02 75)", "oklch(0.72 0.018 75)", "oklch(0.84 0.014 75)", "oklch(0.95 0.009 75)"]
+      },
+      "text-low": {
+        "role": "neutral",
+        "displayName": "Text Low",
+        "canonical": "oklch(0.62 0.018 70)",
+        "note": "Tertiary captions and metadata labels. Clears AA on ground and oxblood; on raised surfaces use only at large/label sizes, else step up to Text Mid.",
+        "tonalRamp": ["oklch(0.15 0.008 70)", "oklch(0.26 0.013 70)", "oklch(0.38 0.016 70)", "oklch(0.49 0.018 70)", "oklch(0.61 0.018 70)", "oklch(0.72 0.016 70)", "oklch(0.84 0.013 70)", "oklch(0.95 0.008 70)"]
+      },
+      "text-on-paper": {
+        "role": "neutral",
+        "displayName": "Text On Paper",
+        "canonical": "oklch(0.21 0.035 42)",
+        "note": "Body text on the paper stock (the espresso ground color, 12.3:1). Never pure black. Secondary text on paper uses text-on-paper-mid (#5A4A3A).",
+        "tonalRamp": ["oklch(0.15 0.016 42)", "oklch(0.26 0.025 42)", "oklch(0.38 0.031 42)", "oklch(0.49 0.035 42)", "oklch(0.61 0.035 42)", "oklch(0.72 0.031 42)", "oklch(0.84 0.025 42)", "oklch(0.95 0.016 42)"]
+      },
+      "border-hairline": {
+        "role": "neutral",
+        "displayName": "Ink Hairline",
+        "canonical": "oklch(0.40 0.03 45)",
+        "note": "The only border weight in data surfaces on the dim ground: an ink rule, never a heavy box or zebra grey. Paper counterpart is #C9BBA0.",
+        "tonalRamp": ["oklch(0.15 0.014 45)", "oklch(0.26 0.022 45)", "oklch(0.38 0.028 45)", "oklch(0.49 0.03 45)", "oklch(0.61 0.03 45)", "oklch(0.72 0.028 45)", "oklch(0.84 0.022 45)", "oklch(0.95 0.014 45)"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Big Shoulders Display 800. The letterpressed poster voice: Home hero, pressing titles, verify verdict headlines. Allowed to be genuinely large." },
+      "headline": { "displayName": "Headline", "purpose": "Big Shoulders Display 700. Section heads and pressing-card titles." },
+      "title": { "displayName": "Title", "purpose": "Spectral 600. Sub-section titles, card headers, and the one big admin number Naomi cares about (set in Spectral, not mono)." },
+      "body": { "displayName": "Body", "purpose": "Spectral 400. All running text, 62ch to 72ch measure. The inked editorial workhorse." },
+      "label": { "displayName": "Label", "purpose": "Big Shoulders Display 600 uppercase, 0.14em tracking. Eyebrows, filter chips, table column heads, captions. Short strings only." },
+      "mono": { "displayName": "Mono", "purpose": "Spline Sans Mono 500. On-chain data ONLY, inside the on-chain-fact component. Forbidden everywhere else." }
+    },
+    "fontMeta": {
+      "brandVoiceWords": ["letterpressed", "inked", "hand-set"],
+      "selection": {
+        "display": {
+          "family": "Big Shoulders Display",
+          "source": "Google Fonts (variable, 100 to 900)",
+          "why": "The letterpressed face. A tall, condensed, high-ink-presence poster grotesque built for industrial signage; reads like a gig-poster or reissue-jacket headline physically pressed into stock. Not a thin geometric, not a high-contrast didone.",
+          "loadable": "next/font/google"
+        },
+        "body": {
+          "family": "Spectral",
+          "source": "Google Fonts (200 to 800, true italics)",
+          "why": "The inked face. A sturdy screen-first editorial serif with real personality and long-reading stamina; reads like ink printed on warm paper, warm rather than clinical.",
+          "loadable": "next/font/google"
+        },
+        "mono": {
+          "family": "Spline Sans Mono",
+          "source": "Google Fonts (300 to 700, true italics)",
+          "why": "The data instrument. A warm humanist monospace with rounded terminals carrying the hand-set precision of a compositor's tray, scoped strictly to the chain's strings, never the brand voice.",
+          "loadable": "next/font/google"
+        }
+      },
+      "reflexRejected": {
+        "display": ["Playfair Display", "Fraunces", "Cormorant"],
+        "body": ["Lora", "Newsreader", "Inter", "DM Sans"],
+        "mono": ["IBM Plex Mono", "Space Mono", "JetBrains Mono"],
+        "note": "All reflex picks were rejected as training-data defaults per impeccable brand.md. None of the three chosen faces appears on the ban list."
+      }
+    },
+    "shadows": [
+      { "name": "resting-jacket", "value": "0 1px 0 rgba(20,14,10,0.4)", "purpose": "Default seat for cards and rows on the dim ground: a single warm hairline-shadow, barely lifted." },
+      { "name": "raised-sleeve", "value": "0 8px 28px -12px rgba(20,12,8,0.6)", "purpose": "Hover and pulled-forward cards: a warm diffuse lift, no hard edge." },
+      { "name": "modal-lift", "value": "0 24px 64px -20px rgba(15,9,6,0.7)", "purpose": "Centered modals (wallet/auth/network picker, destructive confirms) over a warm scrim of rgba(20,12,8,0.66)." },
+      { "name": "paper-card", "value": "0 1px 2px rgba(90,74,58,0.22)", "purpose": "Printed-insert and admin paper cards: near-flat warm shadow plus the paper hairline border." }
+    ],
+    "motion": [
+      { "name": "ease-tonearm", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "The signature ease-out exponential: weighty acceleration into a confident settle, like a tonearm lowering. No overshoot, no bounce. Default for component transitions and the verification reveal." },
+      { "name": "ease-platter", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "A slightly gentler ease-out exponential for larger panels and the Home orchestrated load: spins up to speed and holds." },
+      { "name": "ease-exit", "value": "cubic-bezier(0.4, 0, 1, 1)", "purpose": "Ease-in for elements leaving: a deliberate departure, no elastic snap." },
+      { "name": "dur-quick", "value": "180ms", "purpose": "Small mechanical confirmations (the on-chain-fact copy stamp, chip select)." },
+      { "name": "dur-base", "value": "260ms", "purpose": "Default component transition (buttons, inputs, hover/press), crisp but weighted." },
+      { "name": "dur-deliberate", "value": "400ms", "purpose": "Larger settles: cards pulling forward, modal entrance, disclosure." },
+      { "name": "dur-reveal", "value": "900ms", "purpose": "The verification reveal and the Home page-load orchestration: a longer single measured beat, the riso second-color pass laying down." },
+      { "name": "platter-spin", "value": "rotate 8000ms linear infinite", "purpose": "The only continuous animation: a slow rotation on the literal record/label disc motif. Genuine verify spins it up; flagged withholds it." },
+      { "name": "reduced-motion", "value": "<= 120ms opacity settle, no transforms", "purpose": "prefers-reduced-motion: reduce collapses the tonearm-drop, riso second-pass, page-load orchestration, and platter rotation to instant state with at most a 120ms opacity settle. No information is conveyed by motion alone." }
+    ],
+    "texture": [
+      { "name": "grain", "value": "warm low-opacity noise overlay over ground and paper", "purpose": "Paper-grain/halftone texture. Must be visible, not buried at 2% (fidelity floor). Recolors per stock so it never strands a light texture on a dark panel." },
+      { "name": "halftone", "value": "riso-style halftone dot pattern", "purpose": "Used in generative covers and signature panels; part of the misregistration through-line that ties variants to the brand." }
+    ],
+    "radius": [
+      { "name": "xs", "value": "3px", "purpose": "Chips, tags, on-chain-fact pills, small controls." },
+      { "name": "sm", "value": "5px", "purpose": "Buttons, inputs, table-row affordances." },
+      { "name": "md", "value": "8px", "purpose": "The default sleeve corner: cards, jacket frames, modals, admin panels." },
+      { "name": "lg", "value": "12px", "purpose": "Large feature panels and the Home hero jacket / big cover frames only." },
+      { "name": "full", "value": "9999px", "purpose": "Reserved for genuinely circular objects ONLY: the record/label disc, avatars, the spinning platter. Never for buttons or pills-as-style." }
+    ],
+    "breakpoints": [
+      { "name": "narrow", "value": "375px" },
+      { "name": "mid", "value": "834px" },
+      { "name": "wide", "value": "1440px" }
+    ],
+    "themes": {
+      "default": "warm-dim",
+      "counterpart": "warm-paper",
+      "note": "Dark (warm-dim espresso/oxblood) is the canonical default and wraps every public surface and the admin shell. The warm-paper light counterpart (#EDE3CF newsprint) is scoped to admin data canvases and printed-insert blocks, decided by legibility, never a global novelty toggle. The same two inks and the same teal print onto both stocks. Imagery and generative covers must read correctly on both grounds; a light texture stranded on dark (or the reverse) is a defect."
+    },
+    "a11y": {
+      "contrastFloor": "WCAG AA (4.5:1 normal, 3:1 large/bold) for all text and UI; AAA (7:1) for verdict words and any safety-critical text.",
+      "verdictWord": "Set in Text High (#F2E9D8), 8.6:1 to 13:1 on dim surfaces (AAA). Inks are reinforcement, never the verdict text.",
+      "colorNeverAlone": "Genuine / already-claimed / flagged each carry an explicit word, a distinct mark, and a distinct layout, so a red-green-blind shop owner reads the result instantly.",
+      "focusRing": "2px marigold (#F0A52B) outline with a 2px ground-colored offset on dim surfaces (>=4.99:1 vs all dim surfaces). On paper the ring shifts to espresso (#2B211B, 12.3:1) since marigold fails 3:1 on paper.",
+      "disabled": "Ink removed entirely: Surface One background, Text Low label at reduced weight, low-alpha hairline, opacity >= 0.55, cursor not-allowed, aria-disabled. Never pale marigold.",
+      "targets": ">=44px touch hit targets; skip-to-content link on every page; modals are true centered modals with focus trap, Escape, click-outside, and a mobile bottom-sheet."
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The main CTA: mint, claim, verify, publish. Marigold ink with an espresso label, soft-square corner, weighty settle. Hover deepens to the overprint signature.",
+      "html": "<button class=\"ds-btn-primary\">Tap the sleeve</button>",
+      "css": ".ds-btn-primary { font-family: 'Big Shoulders Display','Arial Narrow',sans-serif; font-weight: 600; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: #2B211B; background: #F0A52B; border: none; border-radius: 5px; padding: 13px 24px; cursor: pointer; transition: background 260ms cubic-bezier(0.16,1,0.3,1), color 260ms cubic-bezier(0.16,1,0.3,1); } .ds-btn-primary:hover { background: #C7592A; color: #F2E9D8; } .ds-btn-primary:focus-visible { outline: 2px solid #F0A52B; outline-offset: 2px; } .ds-btn-primary:active { background: #B14E25; color: #F2E9D8; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "The obi-red accent action, reused as the destructive-confirm button since coral is the danger semantic. Coral ink with an espresso label.",
+      "html": "<button class=\"ds-btn-secondary\">Report this tag</button>",
+      "css": ".ds-btn-secondary { font-family: 'Big Shoulders Display','Arial Narrow',sans-serif; font-weight: 600; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: #2B211B; background: #E5563D; border: none; border-radius: 5px; padding: 13px 24px; cursor: pointer; transition: background 260ms cubic-bezier(0.16,1,0.3,1); } .ds-btn-secondary:hover { background: #D2452C; } .ds-btn-secondary:focus-visible { outline: 2px solid #F0A52B; outline-offset: 2px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Tertiary action: transparent with an ink hairline border and Text High label; hairline goes marigold on hover.",
+      "html": "<button class=\"ds-btn-ghost\">Browse the catalog</button>",
+      "css": ".ds-btn-ghost { font-family: 'Big Shoulders Display','Arial Narrow',sans-serif; font-weight: 600; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: #F2E9D8; background: transparent; border: 1px solid #5E4C3D; border-radius: 5px; padding: 12px 23px; cursor: pointer; transition: border-color 260ms cubic-bezier(0.16,1,0.3,1), color 260ms cubic-bezier(0.16,1,0.3,1); } .ds-btn-ghost:hover { border-color: #F0A52B; color: #F0A52B; } .ds-btn-ghost:focus-visible { outline: 2px solid #F0A52B; outline-offset: 2px; }"
+    },
+    {
+      "name": "Disabled Button",
+      "kind": "button",
+      "refersTo": "button-disabled",
+      "description": "Ink removed, never pale marigold: a warm-grey-on-ground control that reads as disabled without looking clickable.",
+      "html": "<button class=\"ds-btn-disabled\" aria-disabled=\"true\" disabled>Sold out</button>",
+      "css": ".ds-btn-disabled { font-family: 'Big Shoulders Display','Arial Narrow',sans-serif; font-weight: 500; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: #9A8E7C; background: #43352B; border: 1px solid rgba(154,142,124,0.3); border-radius: 5px; padding: 13px 24px; opacity: 0.62; cursor: not-allowed; }"
+    },
+    {
+      "name": "Filter Chip",
+      "kind": "chip",
+      "refersTo": "chip-filter",
+      "description": "Catalog filter affordance: transparent with a hairline at rest, marigold fill with an espresso label when selected.",
+      "html": "<button class=\"ds-chip\">Dub reissue</button><button class=\"ds-chip ds-chip--on\">Second-line brass</button>",
+      "css": ".ds-chip { font-family: 'Big Shoulders Display','Arial Narrow',sans-serif; font-weight: 600; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: #C8BBA6; background: transparent; border: 1px solid #5E4C3D; border-radius: 3px; padding: 5px 10px; cursor: pointer; transition: all 180ms cubic-bezier(0.16,1,0.3,1); } .ds-chip:hover { border-color: #F0A52B; color: #F2E9D8; } .ds-chip:focus-visible { outline: 2px solid #F0A52B; outline-offset: 2px; } .ds-chip--on { background: #F0A52B; border-color: #F0A52B; color: #2B211B; }"
+    },
+    {
+      "name": "Search Input",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "A recessed espresso-ground field below the card surface, hairline border, Spectral value text; border shifts to marigold on focus, no glow.",
+      "html": "<input class=\"ds-input\" type=\"text\" placeholder=\"Search the catalog, the artist, the year\" />",
+      "css": ".ds-input { font-family: Spectral, Georgia, serif; font-size: 1rem; color: #F2E9D8; background: #2B211B; border: 1px solid #5E4C3D; border-radius: 5px; padding: 11px 14px; width: 100%; transition: border-color 260ms cubic-bezier(0.16,1,0.3,1); } .ds-input::placeholder { color: #9A8E7C; } .ds-input:focus { outline: none; border-color: #F0A52B; } .ds-input:focus-visible { outline: 2px solid #F0A52B; outline-offset: 2px; }"
+    },
+    {
+      "name": "Jacket Card",
+      "kind": "card",
+      "refersTo": "card-jacket",
+      "description": "A pressing card on the dim ground: Surface One, soft 8px corner, resting hairline-shadow at rest lifting to a warm diffuse shadow on hover, the cover frame holding the generative artwork.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-card__art\" aria-hidden=\"true\"></div><h3 class=\"ds-card__title\">Bayou Telephone</h3><p class=\"ds-card__meta\">The Soul Brothers Inc. / 1971 reissue / 044 of 300</p></article>",
+      "css": ".ds-card { background: #43352B; border-radius: 8px; padding: 20px; box-shadow: 0 1px 0 rgba(20,14,10,0.4); transition: box-shadow 400ms cubic-bezier(0.16,1,0.3,1), transform 400ms cubic-bezier(0.16,1,0.3,1); } .ds-card:hover { box-shadow: 0 8px 28px -12px rgba(20,12,8,0.6); transform: translateY(-2px); } .ds-card__art { aspect-ratio: 1; border-radius: 5px; background: linear-gradient(135deg, #E5563D 0%, #C7592A 48%, #F0A52B 100%); margin-bottom: 14px; } .ds-card__title { font-family: 'Big Shoulders Display','Arial Narrow',sans-serif; font-weight: 700; font-size: 1.6rem; line-height: 1.02; color: #F2E9D8; margin: 0 0 4px; } .ds-card__meta { font-family: Spectral, Georgia, serif; font-size: 0.95rem; color: #C8BBA6; margin: 0; }"
+    },
+    {
+      "name": "On-Chain Fact",
+      "kind": "custom",
+      "refersTo": "onchain-fact",
+      "description": "The single reusable monospace treatment for on-chain data, the ONLY place mono appears. Surface Two pill, middle-ellipsis truncation, a copy affordance that fires a mechanical stamp confirmation, links to the correct explorer/marketplace.",
+      "html": "<button class=\"ds-onchain\" title=\"Copy contract address\"><span class=\"ds-onchain__val\">0x6B17...A0c2</span><svg class=\"ds-onchain__icon\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"13\" height=\"13\" rx=\"2\"></rect><path d=\"M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1\"></path></svg></button>",
+      "css": ".ds-onchain { display: inline-flex; align-items: center; gap: 8px; font-family: 'Spline Sans Mono', ui-monospace, monospace; font-weight: 500; font-size: 0.875rem; color: #C8BBA6; background: #4D3D31; border: none; border-radius: 3px; padding: 4px 8px; cursor: pointer; transition: color 180ms cubic-bezier(0.16,1,0.3,1), background 180ms cubic-bezier(0.16,1,0.3,1); } .ds-onchain:hover { color: #F2E9D8; background: #574635; } .ds-onchain:focus-visible { outline: 2px solid #F0A52B; outline-offset: 2px; } .ds-onchain__icon { color: #F0A52B; flex: none; }"
+    },
+    {
+      "name": "Genuine Verdict Mark",
+      "kind": "custom",
+      "refersTo": "verdict-mark-genuine",
+      "description": "The teal stamped mark that prints last on a genuine verify result. Circular (full-round is allowed here, it is a literal stamp), teal fill, espresso checkmark. The verdict WORD beside it is Text High Display (AAA); teal is reinforcement.",
+      "html": "<div class=\"ds-verdict ds-verdict--genuine\"><span class=\"ds-verdict__mark\" role=\"img\" aria-label=\"Genuine\"><svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6 9 17l-5-5\"></path></svg></span><p class=\"ds-verdict__word\">Genuine. Pressing 044 of 300.</p></div>",
+      "css": ".ds-verdict { display: flex; align-items: center; gap: 16px; } .ds-verdict__mark { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 9999px; flex: none; } .ds-verdict--genuine .ds-verdict__mark { background: #5FA39A; color: #2B211B; } .ds-verdict__word { font-family: 'Big Shoulders Display','Arial Narrow',sans-serif; font-weight: 800; font-size: clamp(1.6rem, 4vw, 2.6rem); line-height: 1; color: #F2E9D8; margin: 0; }"
+    },
+    {
+      "name": "Flagged Verdict Mark",
+      "kind": "custom",
+      "refersTo": "verdict-mark-flagged",
+      "description": "The coral broken/halted mark for a flagged result. The platter does NOT spin up (withheld motion is the signal). The verdict WORD is Text High Display (AAA): 'We cannot verify this as a genuine Substrata pressing.' Never the word FAKE, never accusing the holder.",
+      "html": "<div class=\"ds-verdict ds-verdict--flagged\"><span class=\"ds-verdict__mark\" role=\"img\" aria-label=\"Cannot verify\"><svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M15 9l-6 6M9 9l6 6\"></path></svg></span><p class=\"ds-verdict__word\">We cannot verify this as a genuine Substrata pressing.</p></div>",
+      "css": ".ds-verdict--flagged .ds-verdict__mark { background: #E5563D; color: #2B211B; } .ds-verdict--flagged .ds-verdict__word { font-family: 'Big Shoulders Display','Arial Narrow',sans-serif; font-weight: 800; font-size: clamp(1.4rem, 3.4vw, 2.2rem); line-height: 1.04; color: #F2E9D8; margin: 0; }"
+    },
+    {
+      "name": "Top Navigation",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "Uppercase Big Shoulders Display labels, Text Mid at rest and Text High on hover, a 2px marigold underline rule (the registration mark) on the active item. The admin shell stays warm-dim for continuity.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav__link ds-nav__link--active\" href=\"/pressings\">Catalog</a><a class=\"ds-nav__link\" href=\"/verify\">Verify</a><a class=\"ds-nav__link\" href=\"/about\">About</a></nav>",
+      "css": ".ds-nav { display: flex; gap: 28px; align-items: center; } .ds-nav__link { font-family: 'Big Shoulders Display','Arial Narrow',sans-serif; font-weight: 600; font-size: 0.82rem; letter-spacing: 0.14em; text-transform: uppercase; color: #C8BBA6; text-decoration: none; padding-bottom: 4px; border-bottom: 2px solid transparent; transition: color 260ms cubic-bezier(0.16,1,0.3,1), border-color 260ms cubic-bezier(0.16,1,0.3,1); } .ds-nav__link:hover { color: #F2E9D8; } .ds-nav__link--active { color: #F2E9D8; border-bottom-color: #F0A52B; } .ds-nav__link:focus-visible { outline: 2px solid #F0A52B; outline-offset: 4px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "An after-hours New Orleans record shop where a riso-printed reissue jacket tells you, in its own ink, that it is genuine.",
+    "overview": "This is a record label that happens to have solved counterfeiting, never a crypto product wearing a record-label costume. The whole system is built so that if you cropped the logo, nobody would guess web3. The ground is warm and deep, the black-brown of worn jacket cardboard and vinyl (espresso shading into oxblood), carrying visible paper grain. On it, a disciplined two-color risograph palette does real work: a hot marigold and a warm coral-red, printed with the slight misregistration and halftone of an actual riso pass, their overlap a deepened oxblood-orange that is the brand's signature. A muted teal is the rare third color and it is semantic only: teal means genuine. The mood is saturated, warm, and a little loud, the opposite of a calm monochrome and the opposite of a cold terminal. The system runs on three strategic principles: the object speaks first; plain truth over crypto theater; and a non-crypto person is never made to feel financial. Where a choice exists, the system favors the surface that makes the artist's royalty cut legible. Two stocks, one brand: the canonical default is the warm-dim espresso/oxblood ground, and a warm-paper light counterpart (unbleached newsprint with the same inks and the same teal) appears only where legibility under shop-light demands it (the admin data canvas and printed-insert blocks), decided by legibility, never by novelty. There is no global theme toggle.",
+    "keyCharacteristics": [
+      "Warm-dim espresso/oxblood ground with visible paper grain, never neutral black, never space-black.",
+      "A disciplined two-color riso overprint (marigold primary, coral secondary) whose overlap and slight misregistration are the signature, used sparingly at signature moments.",
+      "Teal is semantic and rare: teal anywhere means authenticated/genuine.",
+      "Softly squared album-jacket corners (3px to 12px), full-round reserved for literally circular objects only.",
+      "Characterful poster display, sturdy editorial body, monospace scoped strictly to on-chain data.",
+      "Two densities by surface: generous and graphic where the music lives, packed and tabular where the data lives.",
+      "Weighty, mechanical, turntable-physics motion; the verification reveal is the signature gesture."
+    ],
+    "rules": [
+      { "name": "The Teal-Means-Genuine Rule", "body": "Teal appears for exactly one reason: authenticated/genuine. A pass anywhere on the platform (a verify verdict, a metadata check, a marketplace render-check) is teal; nothing else is ever teal. If teal is being used because it looks nice, remove it.", "section": "colors" },
+      { "name": "The Inks-Are-Not-Text Rule", "body": "Marigold, coral, and overprint are for fills, large display, and accents. Running text and UI body copy use the warm Text tokens. A paragraph set in marigold or a verdict sentence set in coral is a defect: those inks fail AA at body size on the dim ground, and color is never the sole carrier of meaning.", "section": "colors" },
+      { "name": "The Misregistration Rule", "body": "The 1px to 2px overprint offset is a signature, not a texture. It appears at named moments (the verification reveal, the Home wordmark, cover frames) and never on body text, never globally, never as decoration that would make a number or a word harder to read.", "section": "colors" },
+      { "name": "The Mono-Is-On-Chain-Only Rule", "body": "Monospace is permitted on, and only on, the on-chain primitives: token IDs and ranges, transaction hashes, contract addresses, wallet addresses, IPFS/Arweave URIs, and token-standard identifiers shown as data, all rendered through the on-chain-fact component. It is forbidden for prices, supply, counts, dates, run sizes, rarity percentages, body copy, headings, labels, or any UI number, which are set in Spectral with tabular figures. Mono used for body copy is an instant reject.", "section": "typography" },
+      { "name": "The Hand-Set Rule", "body": "The scale is a compositor's tray, not a default ramp: deliberate sizes, a real ratio (about 1.25 and steeper between display steps), and optical spacing. Headlines earn their size; the gap between Display and Body is large on purpose.", "section": "typography" },
+      { "name": "The Caps-Are-Labels Rule", "body": "All-caps is reserved for the Label role (short eyebrows, chips, column heads). Body copy and headlines are never set in all-caps.", "section": "typography" },
+      { "name": "The Warm-Shadow Rule", "body": "Every shadow is warm-tinted brown-black and diffuse, never pure-black and never small-blur-high-opacity. Depth is mostly tonal layering; shadow is a quiet reinforcement of pulled-forward state, not the primary depth cue.", "section": "elevation" },
+      { "name": "The No-Glow Rule", "body": "There is no neon glow, no colored aura, no glassmorphism blur anywhere. A glowing border or a frosted translucent panel is an instant reject (it tips toward the crypto-neon and Linear-startup traps the brand exists to refuse).", "section": "elevation" }
+    ],
+    "dos": [
+      "Do lead every surface with the record as a physical, owned object (the sleeve, the foil-numbered obi, the numbered variant); keep the blockchain as quiet plumbing behind it. If a decision makes the chain louder than the music, it is wrong.",
+      "Do back every genuine with an honest artifact: a numbered match, a rarity table whose counts sum to the run, a copyable on-chain fact. No score without a breakdown, no badge without a referent.",
+      "Do keep the ground warm: espresso (#2B211B) and oxblood (#3D2622) with visible paper grain, so dark reads as worn jacket cardboard and vinyl.",
+      "Do use teal (#5FA39A) for one meaning only: authenticated/genuine. A pass anywhere on the platform is teal.",
+      "Do set verdict words and any safety-critical text in Text High (#F2E9D8) to clear AAA (7:1), and reinforce the verdict with an explicit word, a distinct mark, and a distinct layout, never color alone.",
+      "Do confine monospace (Spline Sans Mono) to on-chain data inside the on-chain-fact component; set prices, supply, rarity percentages, and dates in Spectral with tabular figures.",
+      "Do keep the admin warm: a paper-stock data canvas with ink hairline rules, comfortable-dense rows, and the one number Naomi cares about surfaced large in Spectral at the top of each surface, in plain language.",
+      "Do make motion weighty and mechanical (turntable physics): ease-out exponential durations and easings, a deliberate settle, roughly 220ms to 420ms for component transitions and a longer orchestrated beat for the Home load and the verification reveal. Honor prefers-reduced-motion fully.",
+      "Do render generative covers as art-directed riso sleeve treatments (concentric grooves, run-out spiral, halftone ghost, obi band, center-label disc), palette-disciplined within the two-ink-plus-rare-teal system, theme-aware on both stocks."
+    ],
+    "donts": [
+      "Don't make any crypto-neon move: no glowing cyan or magenta, no iridescent or holographic gradient, no particle field, no grid background, no glowing-grid floor, no faint-purple aura, no 3D rendered coin. This is the primary trap and an instant send-back.",
+      "Don't reach for the Linear/Vercel/Stripe dark startup look: no charcoal-to-violet, no frosted glassmorphism panel, no faint-purple aura, no big-gradient-number-plus-three-stat-cards hero.",
+      "Don't build a clinical white SaaS or fintech dashboard: no Stripe Dashboard, Mercury, Ramp, Notion-blank-white, Material/Carbon, or default-shadcn-on-white admin. Warmth and grain over clinical white, even in the admin. Never #FFFFFF.",
+      "Don't ship memecoin or hype energy: no countdown-to-drop adrenaline, no gm or wen, no rocket emojis, no mascots, no Discord-invite-as-utility.",
+      "Don't let the generative covers become PFP-generator soup: no wall of identical squares with swapped traits, no random-color soup, no Hashlips-grid contact sheet.",
+      "Don't use a reflex-list face as the workhorse (no Inter, DM Sans, Space Grotesk, Plus Jakarta Sans, Fraunces, Playfair Display, Cormorant, Syne, IBM Plex anything, Outfit, Instrument, Newsreader, Lora), and never set body copy in monospace.",
+      "Don't drift to the calm-light document/ledger/certificate look (bone/oatmeal paper, single-vermilion-ink monochrome, sharp corners, serif-only, ledger hairlines as the whole voice): this brand is chromatic, warm-dim, and poster-loud.",
+      "Don't borrow music-streaming chrome (Spotify green-on-black, Apple Music, SoundCloud waveform) or Y2K maximalist-brutalist riso pastiche (clashing-neon zine chaos, sticker-bomb, ransom-note overload). The riso here is a disciplined, grown-up reissue jacket.",
+      "Don't set a verified/genuine claim with no honest artifact behind it: a checkmark that resolves to nothing, a rarity score with no breakdown table, or addresses and token IDs that are not monospace and copyable.",
+      "Don't put a colored block or a broken image where a real cover or photograph belongs, march identical icon-heading-blurb cards down a page, or stuff a paragraph of prose into a card.",
+      "Don't communicate disabled with a faded brand ink (pale marigold still reads as clickable); strip the ink to a warm-grey-on-ground treatment instead.",
+      "Don't use full-round corners (9999px) on anything that is not literally circular (the record/label disc, avatars, the spinning platter); buttons and pills are soft-square.",
+      "Don't use an em dash anywhere."
+    ]
+  }
+}

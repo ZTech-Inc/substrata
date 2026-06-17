@@ -1,0 +1,233 @@
+{
+  "schemaVersion": 1,
+  "skill": "portfolio-factory",
+  "slug": "substrata",
+  "projectName": "Substrata Sound Works",
+  "concept": "A New Orleans vinyl pressing house runs a no-code phygital-NFT system: tap a record sleeve to prove it is genuine, unlock its digital certificate and perks, and route resale royalties back to the licensed artists.",
+  "mode": "full",
+  "coordination": "mediated",
+  "domainBias": "web3",
+  "createdAt": "2026-06-13T20:51:28Z",
+  "updatedAt": "2026-06-14T09:30:00Z",
+  "status": "complete",
+  "phase": 10,
+  "phases": {
+    "1": {
+      "name": "brief",
+      "status": "complete"
+    },
+    "2": {
+      "name": "discovery",
+      "status": "complete"
+    },
+    "3": {
+      "name": "scaffold-boot",
+      "status": "complete"
+    },
+    "4": {
+      "name": "build",
+      "status": "complete"
+    },
+    "5": {
+      "name": "consolidate",
+      "status": "complete"
+    },
+    "6": {
+      "name": "evaluate",
+      "status": "complete"
+    },
+    "7": {
+      "name": "refine",
+      "status": "complete"
+    },
+    "8": {
+      "name": "health-qa",
+      "status": "complete"
+    },
+    "9": {
+      "name": "content-sweep",
+      "status": "complete"
+    },
+    "10": {
+      "name": "verify-handoff",
+      "status": "complete"
+    },
+    "3.5": {
+      "name": "imagery",
+      "status": "complete"
+    },
+    "3.6": {
+      "name": "motion-plan",
+      "status": "complete"
+    },
+    "3.7": {
+      "name": "scaffold-finalize",
+      "status": "complete"
+    },
+    "4.5": {
+      "name": "motion-implement",
+      "status": "complete"
+    }
+  },
+  "pages": [
+    {
+      "name": "home",
+      "route": "/",
+      "status": "built"
+    },
+    {
+      "name": "pressings",
+      "route": "/pressings",
+      "status": "built"
+    },
+    {
+      "name": "pressing-detail",
+      "route": "/pressings/[slug]",
+      "status": "built"
+    },
+    {
+      "name": "drop",
+      "route": "/drop/[slug]",
+      "status": "built"
+    },
+    {
+      "name": "verify",
+      "route": "/verify + /verify/[tag]",
+      "status": "built"
+    },
+    {
+      "name": "collector",
+      "route": "/collector",
+      "status": "built"
+    },
+    {
+      "name": "admin",
+      "route": "/admin",
+      "status": "built"
+    },
+    {
+      "name": "admin-collections",
+      "route": "/admin/collections",
+      "status": "built"
+    },
+    {
+      "name": "admin-allowlists",
+      "route": "/admin/allowlists",
+      "status": "built"
+    },
+    {
+      "name": "admin-royalties",
+      "route": "/admin/royalties",
+      "status": "built"
+    },
+    {
+      "name": "admin-verifications",
+      "route": "/admin/verifications",
+      "status": "built"
+    },
+    {
+      "name": "about",
+      "route": "/about",
+      "status": "built"
+    }
+  ],
+  "pointers": {
+    "brief": "BRIEF.md",
+    "product": "PRODUCT.md",
+    "design": "DESIGN.md",
+    "designJson": ".impeccable/design.json",
+    "shapeBriefs": "briefs/",
+    "clientDecisions": ".portfolio-factory/client-decisions.md",
+    "log": ".portfolio-factory/log.md",
+    "imageryPlan": ".portfolio-factory/imagery-plan.md",
+    "motionPlan": ".portfolio-factory/motion-plan.md",
+    "fixPlan": ".portfolio-factory/fix-plan.md"
+  },
+  "reports": {
+    "phase4Verify": {
+      "smokeTest": "all 15 route variations 200, no runtime errors",
+      "foundationFixes": [
+        "CoverTile global stage ids -> data-stage (instance-safe)",
+        "Button-as-link: render plain styled anchor not Base UI Button (fixes nativeButton warning + SSR/client hydration mismatch, 79 console errors cleared)"
+      ],
+      "visualSpotCheck": "home (desktop+narrow) + verify-genuine reviewed by orchestrator, excellent + on-brand"
+    },
+    "phase4ClientReview": {
+      "verdict": "sent-back-then-resolved",
+      "p0sFixed": [
+        "infinite render loop (FilterSheet/CatalogClient set-state-in-effect + Button-as-link + useMotionRef-class) -> all routes scrollable",
+        "CoverTile + Button hydration mismatches -> all routes hydration-clean"
+      ],
+      "verifiedRoutes": 15,
+      "method": "browser (preview MCP), all console-clean + scrollable"
+    },
+    "userFollowups": {
+      "resolved": [
+        "VerdictMark unused fill (already gone, lint clean)",
+        "CoverTile global stage ids (already removed -> data-stage)",
+        "Drop doubled-year (fixed: use ${pressing.format}, browser-confirmed \"1971 reissue, deep funk...\")"
+      ]
+    },
+    "phase56": {
+      "codeReview": "P0:0 P1:2 P2:5 P3:6 (adapter discipline total, security clean)",
+      "critique": "36/40 Excellent, all 6 fidelity-floor PASS, anti-slop passes",
+      "audit": "20/20 (a11y/perf/theming/responsive/anti-patterns all 4), CLS 0, 0 contrast fails",
+      "buildGate": "next build exit 0"
+    },
+    "phase7": "refine complete: date-UTC hydration consolidated (lib/format.ts), collector error branch removed, verify aria-live=1, 44px touch targets, aria-modal/describedby, heading order, dead code; +fixed admin/verifications relative-time hydration; 16 routes clean",
+    "phase89": {
+      "tests": "vitest, 113 passing (adapters, format TZ-stability hydration guard, verify-resolution)",
+      "perf": "font weights trimmed + Big Shoulders fallback warning resolved; next build 0 warnings",
+      "content": "format-aware drop line, copy/seed realistic + consistent, imagery resolves with alt text"
+    },
+    "phase10": {
+      "buildGate": "next build 0 warnings; tsc/lint/em-dash clean; 113 tests pass; production route-walk all 15 routes 200",
+      "readme": "README.md written",
+      "caseStudy": "optional, skipped"
+    }
+  },
+  "deferred": [
+    {
+      "phase": 7,
+      "source": "client-discovery-approval",
+      "item": "Photo dark-surface treatment on Home/About (codex unavailable, so consistent riso/duotone overlay, not separate dark assets)"
+    },
+    {
+      "phase": 7,
+      "source": "client-discovery-approval",
+      "item": "Generative gallery performance vs rarity-honesty (eager-render budget for many variants)"
+    },
+    {
+      "phase": 7,
+      "source": "client-discovery-approval",
+      "item": "Dense admin/data tables at 375px narrow width"
+    },
+    {
+      "phase": 7,
+      "source": "client-discovery-approval",
+      "item": "Optional paper inserts reading as a stock-shift (light counterpart usage)"
+    },
+    {
+      "phase": 7,
+      "source": "client-discovery-approval",
+      "item": "Coral double-duty (secondary + danger) staying disambiguated by context"
+    },
+    {
+      "phase": 7,
+      "source": "client-build-review",
+      "item": "Re-confirm disabled mint button = warm-neutral, and connect/transfer pickers = centered modals (Client could not verify during the crash)"
+    },
+    {
+      "phase": 7,
+      "source": "client-build-review",
+      "item": "Dense admin/data tables clean reflow at 375px (carried + re-flagged)"
+    }
+  ],
+  "env": {
+    "codexAvailable": false,
+    "node": "v24.8.0",
+    "pnpm": "11.6.0",
+    "imageryFallback": "stock-and-css-svg"
+  },
+  "completedAt": "2026-06-14T09:30:00Z"
+}

@@ -1,0 +1,748 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   SUBSTRATA SOUND WORKS: design token layer
+   Filled by Phase 3.7 (scaffold-finalize) from DESIGN.md + .impeccable/design.json
+   Canonical theme: warm-dim espresso/oxblood (public surfaces + admin shell).
+   Warm-paper light counterpart: [data-theme="paper"] scope, admin data canvases.
+   No global toggle. Two stocks, one brand.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Tailwind v4 @theme: maps token vars to Tailwind utility classes
+   -------------------------------------------------------------------------- */
+@theme {
+  --color-ground:             oklch(0.21 0.035 42);
+  --color-ground-oxblood:     oklch(0.27 0.06 30);
+  --color-surface-1:          oklch(0.30 0.045 45);
+  --color-surface-2:          oklch(0.345 0.045 48);
+  --color-paper:              oklch(0.92 0.025 78);
+  --color-ink-marigold:       oklch(0.78 0.165 78);
+  --color-ink-marigold-dim:   oklch(0.70 0.09 80);
+  --color-ink-coral:          oklch(0.64 0.19 32);
+  --color-ink-overprint:      oklch(0.55 0.16 45);
+  --color-teal-verified:      oklch(0.68 0.085 190);
+  --color-text-hi:            oklch(0.94 0.02 80);
+  --color-text-mid:           oklch(0.78 0.02 75);
+  --color-text-low:           oklch(0.62 0.018 70);
+  --color-text-on-paper:      oklch(0.21 0.035 42);
+  --color-text-on-paper-mid:  oklch(0.40 0.03 45);
+  --color-border-hairline:    oklch(0.40 0.03 45);
+  --color-border-paper:       oklch(0.80 0.02 78);
+
+  --font-display:             var(--font-display);
+  --font-body:                var(--font-body);
+  --font-mono:                var(--font-mono);
+
+  --radius-xs:   3px;
+  --radius-sm:   5px;
+  --radius-md:   8px;
+  --radius-lg:   12px;
+  --radius-full: 9999px;
+}
+
+/* --------------------------------------------------------------------------
+   :root: CSS custom properties (the token contract)
+   Read by components, JS (gsap token reads), and the @layer utilities below.
+   -------------------------------------------------------------------------- */
+:root {
+  /* --- Colors: warm-dim espresso/oxblood ground (canonical default) --- */
+  --ground:              oklch(0.21 0.035 42);     /* #2B211B espresso base page bg */
+  --ground-oxblood:      oklch(0.27 0.06 30);      /* #3D2622 warm deep red-brown feature panels */
+  --surface-1:           oklch(0.30 0.045 45);     /* #43352B raised cards and jacket frames */
+  --surface-2:           oklch(0.345 0.045 48);    /* #4D3D31 modals, popovers, admin rows */
+  --paper:               oklch(0.92 0.025 78);     /* #EDE3CF warm unbleached newsprint, never #fff */
+
+  /* --- Colors: riso two-ink overprint palette --- */
+  --ink-marigold:        oklch(0.78 0.165 78);     /* #F0A52B primary ink, fills/display/accents */
+  --ink-marigold-dim:    oklch(0.70 0.09 80);      /* #D99A3E pending/in-progress state */
+  --ink-coral:           oklch(0.64 0.19 32);      /* #E5563D secondary ink + danger semantic */
+  --ink-overprint:       oklch(0.55 0.16 45);      /* #C7592A overlap where marigold prints over coral */
+  --teal-verified:       oklch(0.68 0.085 190);    /* #5FA39A semantic only: authenticated/genuine */
+
+  /* --- Colors: text tokens (warm-dim ground) --- */
+  --text-hi:             oklch(0.94 0.02 80);      /* #F2E9D8 primary text; clears AAA on all dim surfaces */
+  --text-mid:            oklch(0.78 0.02 75);      /* #C8BBA6 secondary text and labels */
+  --text-low:            oklch(0.62 0.018 70);     /* #9A8E7C tertiary text. CONTRACT: clears AA-normal (4.89:1) on the
+                                                       ground, but only AA-large (3.67:1 surface-1 / 3.22:1 surface-2) on
+                                                       RAISED surfaces. So on surface-1/surface-2 use it ONLY at >=18.66px
+                                                       bold or >=24px (Display/Label sizing), or for disabled/placeholder
+                                                       text (WCAG 1.4.3 exempt). For body/caption text on a raised surface,
+                                                       step up to --text-mid (every component already does). */
+  --text-on-paper:       oklch(0.21 0.035 42);     /* #2B211B body text on paper stock */
+  --text-on-paper-mid:   oklch(0.40 0.03 45);      /* #5A4A3A secondary text on paper */
+
+  /* --- Colors: borders --- */
+  --border-hairline:     oklch(0.40 0.03 45);      /* ink hairline on dim surfaces */
+  --border-paper:        oklch(0.80 0.02 78);      /* #C9BBA0 ink hairline on paper surfaces */
+
+  /* --- Typography: fluid scales from DESIGN.md --- */
+  --fs-display:          clamp(2.75rem, 7vw, 6.5rem);        /* Big Shoulders Display 800 */
+  --fs-headline:         clamp(1.85rem, 3.4vw, 3rem);        /* Big Shoulders Display 700 */
+  --fs-title:            clamp(1.2rem, 1.8vw, 1.5rem);       /* Spectral 600 */
+  --fs-body:             clamp(1rem, 1.05vw, 1.0625rem);     /* Spectral 400 */
+  --fs-label:            0.78rem;                              /* Big Shoulders Display 600 uppercase */
+  --fs-mono:             0.875rem;                             /* Spline Sans Mono 500 */
+
+  --lh-display:          0.92;
+  --lh-headline:         1.02;
+  --lh-title:            1.25;
+  --lh-body:             1.62;
+  --lh-label:            1.1;
+  --lh-mono:             1.4;
+
+  --ls-display:          0.01em;
+  --ls-headline:         0.012em;
+  --ls-label:            0.14em;
+
+  /* --- Spacing --- */
+  --space-xs:            8px;
+  --space-sm:            12px;
+  --space-md:            16px;
+  --space-lg:            24px;
+  --space-xl:            40px;
+  --space-section:       clamp(64px, 9vw, 112px);
+  --space-row:           10px;
+
+  /* --- Radius scale (album-jacket corners, DESIGN.md §5) --- */
+  --r-xs:    3px;    /* chips, tags, on-chain-fact pills, small controls */
+  --r-sm:    5px;    /* buttons, inputs, table-row affordances */
+  --r-md:    8px;    /* default sleeve corner: cards, jacket frames, modals */
+  --r-lg:    12px;   /* large feature panels, Home hero jacket */
+  --r-full:  9999px; /* ONLY for literally circular objects: disc, avatars, platter */
+
+  /* --- Motion tokens (from motion-plan.md §0) --- */
+  --ease-tonearm:     cubic-bezier(0.16, 1, 0.3, 1);   /* ease-out exponential: the canonical easing */
+  --ease-platter:     cubic-bezier(0.22, 1, 0.36, 1);  /* gentler ease-out for large panels */
+  --ease-exit:        cubic-bezier(0.4, 0, 1, 1);      /* ease-in for elements leaving */
+  --ease-out-quart:   cubic-bezier(0.25, 1, 0.5, 1);   /* softer ease-out for chips and rows */
+
+  --duration-fast:    140ms;   /* micro: chip select, focus ring, copy stamp tick */
+  --duration-base:    240ms;   /* default component settle: buttons, cards, inputs, nav */
+  --duration-slow:    380ms;   /* weighty settles: modal open, accordion, tab-panel swap */
+  --duration-reveal:  1100ms;  /* signature verify reveal timeline budget */
+  --duration-load:    900ms;   /* Home page-load orchestration budget */
+
+  --motion-rotate-platter: rotate 14s linear infinite; /* slow literal disc rotation */
+
+  /* --- Shadows (warm brown-black, never pure black, DESIGN.md §4) --- */
+  --shadow-resting-jacket: 0 1px 0 rgba(20, 14, 10, 0.4);
+  --shadow-raised-sleeve:  0 8px 28px -12px rgba(20, 12, 8, 0.6);
+  --shadow-modal-lift:     0 24px 64px -20px rgba(15, 9, 6, 0.7);
+  --shadow-paper-card:     0 1px 2px rgba(90, 74, 58, 0.22);
+
+  /* --- Focus ring (brand: 2px marigold, 2px ground offset) --- */
+  --focus-ring: 2px solid var(--ink-marigold);
+  --focus-ring-offset: 2px;
+
+  /* --- Grain / texture (CSS-only placeholder; craft runner builds the SVG overlay) --- */
+  --grain-opacity: 0.06;
+}
+
+/* --------------------------------------------------------------------------
+   Warm-paper light counterpart: [data-theme="paper"] or .paper scope
+   Admin data canvases and printed-insert blocks only. Decided by legibility,
+   never a global novelty toggle. The shift is a shift of stock, not a brand change.
+   -------------------------------------------------------------------------- */
+[data-theme="paper"],
+.paper {
+  --ground:            var(--paper);
+  --ground-oxblood:    oklch(0.88 0.02 78);
+  --surface-1:         oklch(0.96 0.015 78);
+  --surface-2:         oklch(0.98 0.01 78);
+  --text-hi:           var(--text-on-paper);
+  --text-mid:          var(--text-on-paper-mid);
+  --text-low:          oklch(0.52 0.025 45);
+  --border-hairline:   var(--border-paper);
+  --shadow-resting-jacket: var(--shadow-paper-card);
+  --shadow-raised-sleeve:  0 4px 12px -4px rgba(90, 74, 58, 0.25);
+  /* Focus ring shifts to espresso on paper to hold >= 3:1 */
+  --focus-ring: 2px solid var(--text-on-paper);
+}
+
+/* --------------------------------------------------------------------------
+   Base styles
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* Smooth font rendering */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--ground);
+  color: var(--text-hi);
+  font-family: var(--font-body, Spectral, Georgia, "Times New Roman", serif);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  min-height: 100dvh;
+}
+
+/* Skip-to-content link (a11y: every page) */
+.skip-to-content {
+  position: absolute;
+  top: -100%;
+  left: var(--space-md);
+  z-index: 9999;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--ink-marigold);
+  color: var(--ground);
+  font-family: var(--font-display, "Big Shoulders Display", "Arial Narrow", sans-serif);
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: var(--r-sm);
+}
+
+.skip-to-content:focus {
+  top: var(--space-md);
+}
+
+/* --------------------------------------------------------------------------
+   Creative Director image-treatment classes
+   Phase 3.5 added these; MUST be preserved.
+   .img-espresso-duotone : maps a warm photo onto the espresso/oxblood ground.
+   .img-paper-warm       : lighter counterpart for the warm-paper stock.
+   -------------------------------------------------------------------------- */
+.img-espresso-duotone {
+  mix-blend-mode: multiply;
+  filter: sepia(0.35) brightness(0.75) contrast(1.1);
+  /* The grain overlay is applied via a pseudo-element at the component level */
+}
+
+.img-paper-warm {
+  mix-blend-mode: multiply;
+  filter: sepia(0.15) brightness(0.9) contrast(1.05);
+}
+
+/* --------------------------------------------------------------------------
+   @layer utilities: hover / press motion utility classes
+   From motion-plan.md §4: all 10 classes, by name, binding to motion tokens.
+   All transitions wrapped in prefers-reduced-motion: no-preference.
+   Each class declares :hover / :focus-visible / :active / @media pointer:coarse.
+   -------------------------------------------------------------------------- */
+@layer utilities {
+
+  /* ------------------------------------------------------------------
+     .press-weight
+     Universal weighty press feedback. Compose onto buttons, tiles,
+     nav items, rows. Provides the active depress; hover is neutral.
+     ------------------------------------------------------------------ */
+  .press-weight {
+    transition-property: transform;
+    transition-timing-function: var(--ease-tonearm);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .press-weight {
+      transition-duration: var(--duration-fast);
+    }
+  }
+
+  .press-weight:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  .press-weight:active {
+    transform: scale(0.985);
+  }
+
+  /* Coarse pointer: keep the active depress, touch feedback is good */
+  @media (pointer: coarse) {
+    .press-weight:active {
+      transform: scale(0.985);
+    }
+  }
+
+
+  /* ------------------------------------------------------------------
+     .btn-ink
+     Primary + secondary buttons (button-primary, button-secondary).
+     Hover deepens to overprint-orange; active composes press-weight.
+     ------------------------------------------------------------------ */
+  .btn-ink {
+    transition-property: background-color, color, transform;
+    transition-timing-function: var(--ease-tonearm);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .btn-ink {
+      transition-duration: var(--duration-base), var(--duration-base), var(--duration-fast);
+    }
+  }
+
+  .btn-ink:hover {
+    background-color: var(--ink-overprint);
+    color: var(--text-hi);
+  }
+
+  .btn-ink:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  .btn-ink:active {
+    transform: scale(0.985);
+  }
+
+  @media (pointer: coarse) {
+    .btn-ink:active {
+      transform: scale(0.985);
+    }
+  }
+
+
+  /* ------------------------------------------------------------------
+     .btn-ghost
+     Ghost button: hairline border goes marigold on hover, label warms.
+     ------------------------------------------------------------------ */
+  .btn-ghost {
+    transition-property: border-color, color;
+    transition-timing-function: var(--ease-tonearm);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .btn-ghost {
+      transition-duration: var(--duration-base);
+    }
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--ink-marigold);
+    color: var(--ink-marigold);
+  }
+
+  .btn-ghost:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  .btn-ghost:active {
+    transform: scale(0.985);
+  }
+
+  @media (pointer: coarse) {
+    .btn-ghost:active {
+      transform: scale(0.985);
+    }
+  }
+
+
+  /* ------------------------------------------------------------------
+     .hover-lift
+     Jacket cards, catalog/pressing tiles, gallery variant tiles,
+     collector shelf items, catalog-teaser cards.
+     Hover: -3px rise + Raised Sleeve shadow. No glow, no scale bounce.
+     ------------------------------------------------------------------ */
+  .hover-lift {
+    transition-property: transform, box-shadow;
+    transition-timing-function: var(--ease-tonearm);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hover-lift {
+      transition-duration: var(--duration-base);
+    }
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-raised-sleeve);
+  }
+
+  .hover-lift:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  .hover-lift:active {
+    transform: translateY(-1px) scale(0.99);
+  }
+
+  /* Coarse pointer: no lift on touch (shows resting state; active dim is enough) */
+  @media (pointer: coarse) {
+    .hover-lift:hover {
+      transform: none;
+      box-shadow: none;
+    }
+
+    .hover-lift:active {
+      transform: scale(0.98);
+    }
+  }
+
+
+  /* ------------------------------------------------------------------
+     .underline-draw
+     Inline text links in body/editorial copy.
+     Underline draws left-to-right on hover in marigold via background-size.
+     ------------------------------------------------------------------ */
+  .underline-draw {
+    background-image: linear-gradient(var(--ink-marigold), var(--ink-marigold));
+    background-repeat: no-repeat;
+    background-size: 0% 1.5px;
+    background-position: 0 100%;
+    text-decoration: none;
+    transition-property: background-size;
+    transition-timing-function: var(--ease-tonearm);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .underline-draw {
+      transition-duration: var(--duration-base);
+    }
+  }
+
+  .underline-draw:hover {
+    background-size: 100% 1.5px;
+  }
+
+  .underline-draw:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
+    background-size: 100% 1.5px;
+  }
+
+  .underline-draw:active {
+    background-size: 100% 1.5px;
+  }
+
+  /* Coarse: underline shown at rest, no draw animation needed */
+  @media (pointer: coarse) {
+    .underline-draw {
+      background-size: 100% 1.5px;
+      transition: none;
+    }
+  }
+
+
+  /* ------------------------------------------------------------------
+     .nav-underline
+     Header + admin nav items.
+     Active 2px marigold underline scales in via pseudo-element scaleX.
+     Rest: text-mid. Hover: text-hi. Active: text-hi + underline.
+     ------------------------------------------------------------------ */
+  .nav-underline {
+    position: relative;
+    text-decoration: none;
+    transition-property: color;
+    transition-timing-function: var(--ease-tonearm);
+    color: var(--text-mid);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .nav-underline {
+      transition-duration: var(--duration-base);
+    }
+  }
+
+  .nav-underline::after {
+    content: "";
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background-color: var(--ink-marigold);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition-property: transform;
+    transition-timing-function: var(--ease-tonearm);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .nav-underline::after {
+      transition-duration: var(--duration-base);
+    }
+  }
+
+  .nav-underline:hover {
+    color: var(--text-hi);
+  }
+
+  .nav-underline:hover::after {
+    transform: scaleX(1);
+  }
+
+  .nav-underline[aria-current="page"],
+  .nav-underline.active {
+    color: var(--text-hi);
+  }
+
+  .nav-underline[aria-current="page"]::after,
+  .nav-underline.active::after {
+    transform: scaleX(1);
+  }
+
+  .nav-underline:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  .nav-underline:active {
+    transform: scale(0.99);
+  }
+
+  /* Coarse: active item shows its underline statically */
+  @media (pointer: coarse) {
+    .nav-underline:hover::after {
+      transform: scaleX(0);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .nav-underline::after {
+        transition: none;
+      }
+    }
+  }
+
+
+  /* ------------------------------------------------------------------
+     .chip-press
+     Filter chips (chip-filter / chip-filter-selected).
+     Fast snap with ease-out-quart (the tonearm is too weighty for chips).
+     ------------------------------------------------------------------ */
+  .chip-press {
+    transition-property: background-color, color, border-color, transform;
+    transition-timing-function: var(--ease-out-quart);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .chip-press {
+      transition-duration: var(--duration-fast);
+    }
+  }
+
+  .chip-press:hover {
+    border-color: var(--ink-marigold);
+    color: var(--text-hi);
+  }
+
+  .chip-press:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  .chip-press:active {
+    transform: scale(0.97);
+  }
+
+  @media (pointer: coarse) {
+    .chip-press:hover {
+      border-color: inherit;
+      color: inherit;
+    }
+
+    .chip-press:active {
+      transform: scale(0.97);
+    }
+  }
+
+
+  /* ------------------------------------------------------------------
+     .field-focus
+     Input fields, textareas, selects.
+     Focus shifts border to marigold; no glow (DESIGN.md Inputs).
+     Subtle hover warms the border slightly.
+     ------------------------------------------------------------------ */
+  .field-focus {
+    transition-property: border-color;
+    transition-timing-function: var(--ease-tonearm);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .field-focus {
+      transition-duration: var(--duration-base);
+    }
+  }
+
+  .field-focus:hover {
+    border-color: var(--text-low);
+  }
+
+  .field-focus:focus,
+  .field-focus:focus-visible {
+    border-color: var(--ink-marigold);
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  @media (pointer: coarse) {
+    .field-focus:focus,
+    .field-focus:focus-visible {
+      border-color: var(--ink-marigold);
+      outline: var(--focus-ring);
+      outline-offset: var(--focus-ring-offset);
+    }
+  }
+
+
+  /* ------------------------------------------------------------------
+     .row-tint
+     Admin table rows: verifications feed, royalties ledger, allowlist
+     roster, collections list, provenance lists.
+     Faint warm tint on hover. No lift, no shadow; admin rows stay flat.
+     ------------------------------------------------------------------ */
+  .row-tint {
+    transition-property: background-color;
+    transition-timing-function: var(--ease-out-quart);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .row-tint {
+      transition-duration: var(--duration-fast);
+    }
+  }
+
+  .row-tint:hover {
+    background-color: color-mix(in oklch, var(--surface-1) 60%, transparent);
+  }
+
+  .row-tint:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  /* Paper canvas rows: a hairline-level background warm-up, no lift */
+  [data-theme="paper"] .row-tint:hover,
+  .paper .row-tint:hover {
+    background-color: color-mix(in oklch, var(--border-paper) 25%, transparent);
+  }
+
+  @media (pointer: coarse) {
+    .row-tint:hover {
+      background-color: transparent;
+    }
+
+    .row-tint:active {
+      background-color: color-mix(in oklch, var(--surface-1) 40%, transparent);
+    }
+  }
+
+
+  /* ------------------------------------------------------------------
+     .stamp-press
+     On-chain-fact copy pill + any copy affordance.
+     Mechanical press that precedes the stamp tick confirmation.
+     ------------------------------------------------------------------ */
+  .stamp-press {
+    transition-property: transform, background-color;
+    transition-timing-function: var(--ease-tonearm);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .stamp-press {
+      transition-duration: var(--duration-fast);
+    }
+  }
+
+  .stamp-press:hover {
+    background-color: color-mix(in oklch, var(--surface-2) 120%, transparent);
+  }
+
+  .stamp-press:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  .stamp-press:active {
+    transform: scale(0.96);
+  }
+
+  @media (pointer: coarse) {
+    .stamp-press:active {
+      transform: scale(0.96);
+    }
+  }
+
+} /* end @layer utilities */
+
+/* --------------------------------------------------------------------------
+   Continuous platter rotation: starts/stops via GSAP; paused under reduce.
+   -------------------------------------------------------------------------- */
+@keyframes platter-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.platter-spinning {
+  animation: var(--motion-rotate-platter);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .platter-spinning {
+    animation-play-state: paused;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Verify loading cue (light pass; Phase 4.5 owns the full reveal). The "Reading
+   the tag" panel shows a tonearm lowering once and the platter turning slowly,
+   both gated on prefers-reduced-motion so reduce sees a correct STILL panel.
+   Transforms only; no bounce, turntable physics (ease-tonearm / linear).
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes verify-tonearm-drop {
+    0%   { transform: rotate(-15deg); }
+    100% { transform: rotate(0deg); }
+  }
+
+  .verify-loading-tonearm {
+    animation: verify-tonearm-drop var(--duration-slow) var(--ease-tonearm) both;
+  }
+
+  .verify-loading-platter {
+    animation: platter-spin 9s linear infinite;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Accordion / disclosure: CSS grid-template-rows transition (DESIGN.md §5,
+   motion-plan.md §5). Never animate raw height.
+   -------------------------------------------------------------------------- */
+.disclosure-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition-property: grid-template-rows;
+  transition-timing-function: var(--ease-tonearm);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .disclosure-panel {
+    transition-duration: var(--duration-base);
+  }
+}
+
+.disclosure-panel[data-open="true"],
+.disclosure-panel.open {
+  grid-template-rows: 1fr;
+}
+
+.disclosure-inner {
+  overflow: hidden;
+}
+
+/* --------------------------------------------------------------------------
+   Paper grain overlay: a subtle warm noise so the ground reads as jacket
+   cardboard, not flat digital black. The craft runner may replace this with
+   an SVG noise filter for higher fidelity; this is the fallback.
+   -------------------------------------------------------------------------- */
+.grain-overlay {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  mix-blend-mode: overlay;
+}
